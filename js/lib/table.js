@@ -45,6 +45,8 @@ export class TableView extends widgets.DOMWidgetView {
     }
 
     render() {
+        // the grid's own right-click menu, not JupyterLab's
+        this.el.setAttribute('data-jp-suppress-context-menu', '');
 
         var label = this.model.get('description');
 
@@ -111,7 +113,7 @@ export class TableView extends widgets.DOMWidgetView {
     }
 }
 
-export const TABLE_WIDGET_VERSION = '0.2.1';
+export const TABLE_WIDGET_VERSION = '0.2.2';
 
 export class TableModel extends widgets.DOMWidgetModel {
     defaults() {

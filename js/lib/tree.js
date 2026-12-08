@@ -121,7 +121,7 @@ export class TreeView extends widgets.DOMWidgetView {
             tree.on('rename_node.jstree', this.handle_tree_change.bind(this));
         }
         if (settings['events'].includes('delete')){
-            tree.on('delete.jstree', this.handle_delete.bind(this));
+            tree.on('delete_node.jstree', this.handle_delete.bind(this));
         }
         if (settings['events'].includes('ignore')){
             tree.on('enable_node.jstree', this.handle_toggle.bind(this));
@@ -155,6 +155,9 @@ export class TreeView extends widgets.DOMWidgetView {
     }
 
     render() {
+        // the tree's own right-click menu, not JupyterLab's
+        this.el.setAttribute('data-jp-suppress-context-menu', '');
+
         // Create the control.
         this.$search  = $('<input type="text" />')
             .addClass('input')
@@ -258,7 +261,7 @@ export class TreeView extends widgets.DOMWidgetView {
     }
 }
 
-export const TREE_WIDGET_VERSION = '0.2.1';
+export const TREE_WIDGET_VERSION = '0.2.2';
 
 export class TreeModel extends widgets.DOMWidgetModel {
     defaults() {

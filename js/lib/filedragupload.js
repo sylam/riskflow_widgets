@@ -30,7 +30,7 @@ function makepromise(files) {
     return promisesFile;
 }
 
-export const DRAG_WIDGET_VERSION = '0.2.1';
+export const DRAG_WIDGET_VERSION = '0.2.2';
 
 export class FileDragUploadModel extends widgets.DOMWidgetModel  {
     defaults() {
