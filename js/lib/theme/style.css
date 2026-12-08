@@ -1,6 +1,10 @@
 .vakata-context {
  z-index:2999 !important;
 }
+/* a long submenu scrolls inside the window; jstree places one by its height and never checks the top */
+.vakata-context ul {
+ max-height: 45vh; overflow-y: auto;
+}
 .legendLayer .background {
     fill: rgba(255, 255, 255, 0.85);
     stroke: rgba(0, 0, 0, 0.85);

@@ -17,6 +17,10 @@ export class TableView extends widgets.DOMWidgetView {
         if (!this.loaded)
         {
             var view = this;
+            // sent once the grid has finished the removal: sending draws the grid afresh from its value
+            var removed = function() {
+                _.defer(function() { view.handle_table_change(null, view.hot.getData()); });
+            };
 
             this.hot = new Handsontable(
                 view.$table[0], _.extend({
@@ -30,6 +34,9 @@ export class TableView extends widgets.DOMWidgetView {
                             if(source === "loadData"){ return; }
                             view.handle_table_change(changes, this.getData());
                         },
+                        // a row or column removed through the grid's menu changes the value as an edit does
+                        afterRemoveRow: removed,
+                        afterRemoveCol: removed,
                     },
                     this.settings)
             );

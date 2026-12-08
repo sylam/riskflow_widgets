@@ -3,6 +3,13 @@ var _ = require('lodash');
 require('jstree');
 require('./theme/style.css');
 
+// a press jstree never hears, as on a tab bar that keeps it to itself, still closes an open tree menu
+document.addEventListener('pointerdown', function(event) {
+    if ($.vakata && !$(event.target).closest('.vakata-context').length) {
+        $.vakata.context.hide();
+    }
+}, true);
+
 export class TreeView extends widgets.DOMWidgetView {
 
     initialize(options) {
